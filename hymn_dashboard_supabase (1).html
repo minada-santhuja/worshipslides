@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="si"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ගීතිකා ඩෑෂ්බෝඩ්</title>
+<link href="https://fonts.googleapis.com/css2?family=Yaldevi:wght@400;700&family=Noto+Sans+Sinhala:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ef;--cd:#fff;--tx:#1d1b18;--mu:#6b665e;--ac:#7a2e3a;--bd:#ddd8cd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17161a;--cd:#222127;--tx:#eeeae2;--mu:#a09b92;--ac:#e0909c;--bd:#37353d}}
+:root[data-theme="dark"]{--bg:#17161a;--cd:#222127;--tx:#eeeae2;--mu:#a09b92;--ac:#e0909c;--bd:#37353d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 "Yaldevi","Noto Sans Sinhala",system-ui,sans-serif}
+header{padding:14px 20px;border-bottom:1px solid var(--bd);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+h1{font-size:20px;margin:0 auto 0 0;color:var(--ac)}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+button,select,input,textarea{font:inherit;color:var(--tx)}
+button{background:var(--cd);border:1px solid var(--bd);border-radius:8px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--ac)}
+button.on,button.pri{background:var(--ac);color:#fff;border-color:var(--ac)}
+button.dg{color:#c0392b}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:20px;max-width:1300px;margin:auto}
+@media(max-width:850px){main{grid-template-columns:1fr}}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:16px}
+label{display:block;font-size:13px;color:var(--mu);margin:10px 0 4px}
+input[type=text],input[type=password],textarea,select{width:100%;box-sizing:border-box;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px}
+textarea{min-height:200px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>div{flex:1;min-width:110px}
+input[type=color]{width:100%;height:38px;border:1px solid var(--bd);border-radius:8px;background:none;padding:2px}
+input[type=range]{width:100%}
+.item{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd);flex-wrap:wrap}
+.item b{flex:1;min-width:120px}
+small,.muted{color:var(--mu)}.muted{font-size:14px}
+.stage{aspect-ratio:16/9;container-type:inline-size;display:flex;align-items:center;justify-content:center;border-radius:10px;overflow:hidden;text-align:center;padding:4%;box-sizing:border-box}
+.tx{font-weight:700;line-height:1.35;white-space:pre-wrap}
+.tx .en{font-size:.75em;font-weight:400;margin-top:.3em}
+.a-fade{animation:fade .7s}.a-rise{animation:rise .6s}.a-zoom{animation:zoom .6s}.a-slide{animation:slide .6s}.a-flip{animation:flip .7s}
+@keyframes fade{from{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+@keyframes zoom{from{opacity:0;transform:scale(.6)}}
+@keyframes slide{from{opacity:0;transform:translateX(-80px)}}
+@keyframes flip{from{opacity:0;transform:rotateX(90deg)}}
+.ctl{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:12px;flex-wrap:wrap}
+#wl{max-height:260px;overflow:auto;margin-top:12px;border-top:1px solid var(--bd)}
+#wl button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--bd);border-radius:0;background:none;padding:6px 8px}
+#wl button.cur{background:var(--ac);color:#fff}
+#out{display:none;position:fixed;inset:0;background:#000;z-index:99}
+#out .stage{position:absolute;inset:0;aspect-ratio:auto;border-radius:0;cursor:none}
+.om header,.om main,.om footer{display:none}.om #out{display:block}
+footer{text-align:center;padding:20px;color:var(--mu);font-size:14px;border-top:1px solid var(--bd);margin-top:10px}
+</style></head>
+<body>
+<header><h1>ගීතිකා ඩෑෂ්බෝඩ්</h1><span id="sync" class="muted"></span><button id="ab">Sign in / ලියාපදිංචිය</button><button id="lo" style="display:none">Sign out</button><nav id="nav"></nav></header>
+<main><section id="left"></section>
+<section class="card"><b>ප්‍රිවිව්</b><div id="stage" class="stage" style="margin-top:10px;background:#1b2a41"></div>
+<div class="ctl"><button id="pv">◀ ඉස්සරහට</button><span id="cnt" class="muted">0 / 0</span><button id="nx">පස්සට ▶</button></div>
+<div class="ctl"><button class="pri" id="proj">🖥 Output Window විවෘත කරන්න</button><button id="blk">⬛ Output ඉවත් කරන්න</button></div>
+<p class="muted" style="text-align:center;margin:8px 0 0">පද පේලියක් එබුවාම ස්ලයිඩ් එක පෙනේ · ← → යතුරු භාවිතා කළ හැක</p>
+<div id="wl"></div></section></main>
+<div id="out"><div id="os" class="stage"></div></div>
+<div id="am" style="display:none;position:fixed;inset:0;background:#0009;z-index:100;align-items:center;justify-content:center"><div class="card" style="width:min(360px,90vw)"><b>Sign in / ලියාපදිංචි වන්න</b>
+<label>Email</label><input type="text" id="ae" autocomplete="email">
+<label>Password (අකුරු 6ක් හෝ වැඩි)</label><input type="password" id="ap" autocomplete="current-password">
+<div class="ctl"><button class="pri" id="si">Sign in</button><button id="su">අලුත් ගිණුමක් හදන්න</button><button id="ax">✕</button></div>
+<p id="amsg" class="muted"></p></div></div>
+<footer>Development By Minada Santhuja</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.9"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const AN={fade:'ෆේඩ්',rise:'උඩට ඇදීම',zoom:'විශාල වීම',slide:'පැත්තෙන් ඇදීම',flip:'හැරීම'};
+let S={h:[],c:[],tab:'add',eid:null,sel:[],q:'',pre:[],pi:0,form:{},blank:false},W=null,ch=null;
+try{S.h=JSON.parse(localStorage.getItem('hy_h')||'[]');S.c=JSON.parse(localStorage.getItem('hy_c')||'[]')}catch(e){}
+try{ch=new BroadcastChannel('hy_live')}catch(e){}
+const save=()=>{try{localStorage.setItem('hy_h',JSON.stringify(S.h));localStorage.setItem('hy_c',JSON.stringify(S.c))}catch(e){}};
+const SUPA_URL='https://mbhitqrplphgagdwyyol.supabase.co',SUPA_KEY='sb_publishable_EwlcblV_60adCC_Tw3jTkA_EKZILycf';
+let SB=null,UID=null;
+const lg=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const setSync=(m,d)=>{const e=$('#sync');if(e)e.textContent=({ok:'\u2601 Supabase sync සක්‍රියයි',load:'\u2601 සම්බන්ධ වෙමින්...',off:'\u2601 Sign in වී නැත · මෙම browser එකේ පමණක් සුරැකේ',cfg:'\u2601 Supabase URL සහ KEY ෆයිල් එකේ දාන්න',err:'\u2601 Sync දෝෂයක්'}[m]||'')+(d?' — '+d:'')};
+const authUI=()=>{[['#ab',!UID],['#lo',!!UID]].forEach(([q,v])=>{const e=$(q);if(e)e.style.display=v?'':'none'})};
+const cset=(k,o)=>{if(SB&&UID)SB.from('items').upsert({user_id:UID,kind:k,id:o.id,data:o}).then(r=>{if(r.error)setSync('err',r.error.message)})};
+const cdel=(k,id)=>{if(SB&&UID)SB.from('items').delete().match({user_id:UID,kind:k,id}).then(r=>{if(r.error)setSync('err',r.error.message)})};
+const upH=h=>cset('h',h),upC=c=>cset('c',c),delH=id=>cdel('h',id),delC=id=>cdel('c',id);
+async function pull(){setSync('load');
+ const r=await SB.from('items').select('kind,id,data');if(r.error){setSync('err',r.error.message);return}
+ const hs=[],cs=[];r.data.forEach(x=>(x.kind==='h'?hs:cs).push(x.data));
+ if(!lg('hy_mig')){
+  S.h.forEach(h=>{if(!hs.some(x=>x.id===h.id)){hs.push(h);upH(h)}});
+  S.c.forEach(c=>{if(!cs.some(x=>x.id===c.id)){cs.push(c);upC(c)}});
+  try{localStorage.setItem('hy_mig',UID)}catch(e){}}
+ const by=(a,b)=>(a.ts||0)-(b.ts||0);
+ S.h=hs.sort(by);S.c=cs.sort(by);save();if(S.tab!=='add')render();setSync('ok')}
+function handle(se){const id=se&&se.user?se.user.id:null;if(id===UID)return;const prev=UID;UID=id;authUI();
+ if(UID)pull();else{setSync('off');if(prev){S.h=[];S.c=[];save();S.pre=[];if(S.tab!=='add')render();show()}}}
+async function initCloud(){authUI();
+ if(!window.supabase||SUPA_URL.startsWith('YOUR')){setSync('cfg');return}
+ try{SB=window.supabase.createClient(SUPA_URL,SUPA_KEY)}catch(e){setSync('err',e.message);return}
+ const back=location.origin+location.pathname;
+ const am=$('#am'),msg=t=>{$('#amsg').textContent=t},cred=()=>({email:$('#ae').value.trim(),password:$('#ap').value});
+ $('#ab').onclick=()=>{msg('');am.style.display='flex'};
+ $('#ax').onclick=()=>{am.style.display='none'};
+ $('#ap').onkeydown=e=>{if(e.key==='Enter')$('#si').click()};
+ $('#si').onclick=async()=>{msg('...');const r=await SB.auth.signInWithPassword(cred());if(r.error)msg(r.error.message);else am.style.display='none'};
+ $('#su').onclick=async()=>{msg('...');const r=await SB.auth.signUp(cred());if(r.error){msg(r.error.message);return}
+  if(r.data.session)am.style.display='none';else msg('Email එකට ආපු link එකෙන් තහවුරු කරන්න (නැතහොත් Supabase හි Confirm email අක්‍රිය කරන්න).')};
+ $('#lo').onclick=()=>SB.auth.signOut();
+ setSync('load');
+ const g=await SB.auth.getSession();handle(g.data.session);
+ SB.auth.onAuthStateChange((_e,se)=>handle(se))}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const lines=t=>t.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+const mk=h=>h.slides.map((t,i)=>({t,e:(h.en||[])[i]||'',bg:h.bg,fg:h.fg,an:h.an,sz:h.sz,sh:h.sh||0,shc:h.shc||'#000000'}));
+function draw(el,s){if(!s){el.style.background='#000';el.innerHTML='';return}
+ el.style.background=s.bg;el.style.color=s.fg;
+ const b=s.sh*.3,sd=s.sh?';text-shadow:0 0 '+b+'cqw '+s.shc+',0 .3cqw '+b+'cqw '+s.shc:'';
+ el.innerHTML='<div class="tx a-'+s.an+'" style="font-size:'+s.sz+'cqw'+sd+'">'+esc(s.t)+(s.e?'<div class="en">'+esc(s.e)+'</div>':'')+'</div>'}
+function push(s){const m=JSON.stringify({s,n:Date.now()});try{localStorage.setItem('hy_live',m)}catch(e){}try{ch&&ch.postMessage(m)}catch(e){}}
+function recv(m){try{draw($('#os'),JSON.parse(m).s)}catch(e){}}
+function show(){const s=S.pre[S.pi];draw($('#stage'),s);
+ $('#cnt').textContent=S.pre.length?(S.pi+1)+' / '+S.pre.length:'0 / 0';
+ $('#wl').innerHTML=S.pre.map((x,i)=>'<button data-w="'+i+'" class="'+(i===S.pi?'cur':'')+'">'+(i+1)+'. '+esc(x.t)+'</button>').join('');
+ const c=$('#wl .cur');if(c)c.scrollIntoView({block:'nearest'});
+ push(S.blank?null:s)}
+function go(d){if(!S.pre.length)return;S.blank=false;S.pi=Math.min(S.pre.length-1,Math.max(0,S.pi+d));show()}
+function preview(sl){S.pre=sl;S.pi=0;S.blank=false;show()}
+function readForm(){const g=i=>$(i)?$(i).value:'';return{title:g('#ti').trim(),slides:lines(g('#ly')),en:lines(g('#en')),bg:g('#bg'),fg:g('#fg'),an:g('#an'),sz:+g('#sz')||6,sh:+g('#sh')||0,shc:g('#shc')}}
+function render(){
+ $('#nav').innerHTML=[['add',S.eid?'සංස්කරණය':'ගීතිකා එකතු කරන්න'],['lib','ගීතිකා ලයිබ්‍රරිය'],['col','කලෙක්ෂන්']].map(([k,v])=>'<button data-t="'+k+'" class="'+(S.tab===k?'on':'')+'">'+v+'</button>').join('');
+ const L=$('#left');
+ if(S.tab==='add'){const f=S.form;
+  L.innerHTML='<div class="card"><label>ගීතිකාවේ නම</label><input type="text" id="ti" value="'+esc(f.title||'')+'">'
+  +'<label>සිංහල පද පේලි (එක පේලියකට එක ස්ලයිඩ් එකක්)</label><textarea id="ly" placeholder="සම්පූර්ණ ගීතිකාව මෙතැනට දමන්න...">'+esc((f.slides||[]).join('\n'))+'</textarea>'
+  +'<label>English පද පේලි (අවශ්‍ය නම් පමණක් · සිංහල පේලියට අදාළ පේලිය යටින් පෙන්වයි)</label><textarea id="en" style="min-height:120px">'+esc((f.en||[]).join('\n'))+'</textarea>'
+  +'<div class="row"><div><label>පසුබිම් වර්ණය</label><input type="color" id="bg" value="'+(f.bg||'#1b2a41')+'"></div>'
+  +'<div><label>අකුරු වර්ණය</label><input type="color" id="fg" value="'+(f.fg||'#ffffff')+'"></div>'
+  +'<div><label>අකුරු ප්‍රමාණය</label><select id="sz">'+[3,4,5,6,7,8,9].map(n=>'<option '+((f.sz||6)==n?'selected':'')+'>'+n+'</option>').join('')+'</select></div>'
+  +'<div><label>ඇනිමේෂන්</label><select id="an">'+Object.entries(AN).map(([k,v])=>'<option value="'+k+'" '+((f.an||'fade')===k?'selected':'')+'>'+v+'</option>').join('')+'</select></div></div>'
+  +'<div class="row"><div style="flex:2"><label>අකුරු ඡායාව (Shadow): 0 = නැත</label><input type="range" id="sh" min="0" max="10" value="'+(f.sh||0)+'"></div>'
+  +'<div><label>ඡායා වර්ණය</label><input type="color" id="shc" value="'+(f.shc||'#000000')+'"></div></div>'
+  +'<div class="ctl" style="justify-content:flex-start;margin-top:16px"><button class="pri" data-a="save">සුරකින්න</button><button data-a="pvf">ප්‍රිවිව්</button>'+(S.eid?'<button data-a="cancel">අවලංගු</button>':'')+'</div></div>';
+  $('#sh').oninput=()=>{S.form=readForm();preview(mk(S.form))};
+ }else if(S.tab==='lib'){
+  const r=S.h.filter(h=>h.title.toLowerCase().includes(S.q.toLowerCase()));
+  L.innerHTML='<div class="card"><input type="text" id="q" placeholder="ගීතිකාවේ නමින් සොයන්න" value="'+esc(S.q)+'">'
+  +(r.length?r.map(h=>'<div class="item"><b>'+esc(h.title)+' <small>('+h.slides.length+' ස්ලයිඩ්)</small></b><button data-a="pv" data-i="'+h.id+'">බලන්න</button><button data-a="ed" data-i="'+h.id+'">සංස්කරණය</button><button class="dg" data-a="del" data-i="'+h.id+'">මකන්න</button></div>').join(''):'<p class="muted">ගීතිකා නැත.</p>')+'</div>';
+  const q=$('#q');q.oninput=()=>{S.q=q.value;const p=q.selectionStart;render();$('#q').focus();$('#q').setSelectionRange(p,p)};
+ }else{
+  L.innerHTML='<div class="card"><b>නව කලෙක්ෂන් එකක්</b><label>කලෙක්ෂන් නම</label><input type="text" id="cn">'
+  +'<label>ගීතිකා තෝරන්න</label>'+(S.h.length?S.h.map(h=>'<label style="display:flex;gap:8px;color:var(--tx);margin:4px 0"><input type="checkbox" data-s="'+h.id+'" '+(S.sel.includes(h.id)?'checked':'')+'>'+esc(h.title)+'</label>').join(''):'<p class="muted">මුලින් ගීතිකා එකතු කරන්න.</p>')
+  +'<div class="ctl" style="justify-content:flex-start"><button class="pri" data-a="mkc">කලෙක්ෂන් එක සාදන්න</button></div></div>'
+  +'<div class="card" style="margin-top:16px"><b>සුරකින ලද කලෙක්ෂන්</b>'+(S.c.length?S.c.map(c=>'<div class="item"><b>'+esc(c.name)+' <small>('+c.ids.length+' ගීතිකා)</small></b><button data-a="pc" data-i="'+c.id+'">බලන්න</button><button class="dg" data-a="dc" data-i="'+c.id+'">මකන්න</button></div>').join(''):'<p class="muted">කලෙක්ෂන් නැත.</p>')+'</div>';
+ }}
+document.addEventListener('click',e=>{
+ const w=e.target.closest('[data-w]');if(w){S.pi=+w.dataset.w;S.blank=false;show();return}
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.t){if(S.tab==='add'&&$('#ti'))S.form=readForm();S.tab=b.dataset.t;render();return}
+ const a=b.dataset.a,i=b.dataset.i,h=S.h.find(x=>x.id===i);
+ if(a==='save'){const f=readForm();if(!f.title||!f.slides.length){alert('නම සහ පද පේලි ඇතුළත් කරන්න');return}
+  let hh;if(S.eid){hh=S.h.find(x=>x.id===S.eid);Object.assign(hh,f)}else{hh={id:uid(),ts:Date.now(),...f};S.h.push(hh)}upH(hh);
+  save();preview(mk(f));S.eid=null;S.form={};S.tab='lib';render()}
+ else if(a==='pvf'){S.form=readForm();preview(mk(S.form))}
+ else if(a==='cancel'){S.eid=null;S.form={};render()}
+ else if(a==='pv')preview(mk(h));
+ else if(a==='ed'){S.eid=i;S.form={...h};S.tab='add';render();preview(mk(h))}
+ else if(a==='del'){if(confirm('මෙම ගීතිකාව මකන්නද?')){const aff=S.c.filter(c=>c.ids.includes(i));S.h=S.h.filter(x=>x.id!==i);S.c.forEach(c=>c.ids=c.ids.filter(x=>x!==i));save();delH(i);aff.forEach(upC);render()}}
+ else if(a==='mkc'){const n=$('#cn').value.trim();if(!n||!S.sel.length){alert('නමක් සහ ගීතිකා තෝරන්න');return}
+  const nc={id:uid(),ts:Date.now(),name:n,ids:[...S.sel]};S.c.push(nc);S.sel=[];save();upC(nc);render()}
+ else if(a==='pc'){const c=S.c.find(x=>x.id===i);preview(c.ids.flatMap(id=>{const g=S.h.find(x=>x.id===id);return g?mk(g):[]}))}
+ else if(a==='dc'){if(confirm('මෙම කලෙක්ෂන් එක මකන්නද?')){S.c=S.c.filter(x=>x.id!==i);save();delC(i);render()}}
+});
+document.addEventListener('change',e=>{const s=e.target.dataset.s;if(s){S.sel=e.target.checked?[...S.sel,s]:S.sel.filter(x=>x!==s)}});
+if(location.hash==='#output'){
+ document.body.classList.add('om');document.title='Output';
+ addEventListener('storage',e=>{if(e.key==='hy_live')recv(e.newValue)});
+ if(ch)ch.onmessage=e=>recv(e.data);
+ try{recv(localStorage.getItem('hy_live'))}catch(e){}
+ document.body.ondblclick=()=>{try{document.documentElement.requestFullscreen()}catch(e){}};
+}else{
+ $('#pv').onclick=()=>go(-1);$('#nx').onclick=()=>go(1);
+ $('#proj').onclick=()=>{W=window.open(location.href.split('#')[0]+'#output','hyOut','width=960,height=540');
+  if(!W){alert('Output window එක විවෘත කළ නොහැක. Pop-up ඉඩ දෙන්න.');return}setTimeout(show,700)};
+ $('#blk').onclick=()=>{S.blank=true;show()};
+ document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  if(e.key==='ArrowRight'||e.key===' ')go(1);else if(e.key==='ArrowLeft')go(-1)});
+ render();show();initCloud();
+}
+</script></body></html>
