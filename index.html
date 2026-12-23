@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="si"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ගීතිකා ඩෑෂ්බෝඩ්</title>
+<title>Lyrics Dashboard</title>
 <link href="https://fonts.googleapis.com/css2?family=Yaldevi:wght@400;700&family=Noto+Sans+Sinhala:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f6f4ef;--cd:#fff;--tx:#1d1b18;--mu:#6b665e;--ac:#7a2e3a;--bd:#ddd8cd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -9,25 +9,25 @@
 :root[data-theme="dark"]{--bg:#17161a;--cd:#222127;--tx:#eeeae2;--mu:#a09b92;--ac:#e0909c;--bd:#37353d}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 "Yaldevi","Noto Sans Sinhala",system-ui,sans-serif}
-header{padding:14px 20px;border-bottom:1px solid var(--bd);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-h1{font-size:20px;margin:0 auto 0 0;color:var(--ac)}
+header{padding:14px 20px;border-bottom:1px solid var(--bd);display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--cd)}
+h1{font-size:20px;margin:0 auto 0 0;color:var(--ac);letter-spacing:.2px}
 nav{display:flex;gap:6px;flex-wrap:wrap}
 button,select,input,textarea{font:inherit;color:var(--tx)}
-button{background:var(--cd);border:1px solid var(--bd);border-radius:8px;padding:7px 12px;cursor:pointer}
-button:hover{border-color:var(--ac)}
-button.on,button.pri{background:var(--ac);color:#fff;border-color:var(--ac)}
+button{background:var(--cd);border:1px solid var(--bd);border-radius:999px;padding:7px 14px;cursor:pointer;transition:.15s}
+button:hover{border-color:var(--ac);transform:translateY(-1px)}
+button.on,button.pri{background:var(--ac);color:#fff;border-color:var(--ac);box-shadow:0 2px 8px rgba(122,46,58,.25)}
 button.dg{color:#c0392b}
-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:20px;max-width:1300px;margin:auto}
-@media(max-width:850px){main{grid-template-columns:1fr}}
-.card{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:16px}
+main{max-width:900px;margin:auto;padding:20px}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
 label{display:block;font-size:13px;color:var(--mu);margin:10px 0 4px}
-input[type=text],input[type=password],textarea,select{width:100%;box-sizing:border-box;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px}
+input[type=text],input[type=password],textarea,select{width:100%;box-sizing:border-box;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:9px 10px}
+input[type=text]:focus,textarea:focus,select:focus{outline:2px solid var(--ac);outline-offset:1px}
 textarea{min-height:200px;resize:vertical}
 .row{display:flex;gap:10px;flex-wrap:wrap}.row>div{flex:1;min-width:110px}
 input[type=color]{width:100%;height:38px;border:1px solid var(--bd);border-radius:8px;background:none;padding:2px}
 input[type=range]{width:100%}
-.item{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd);flex-wrap:wrap}
-.item b{flex:1;min-width:120px}
+.item{display:flex;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--bd);flex-wrap:wrap}
+.item b{flex:1;min-width:120px;font-weight:600}
 small,.muted{color:var(--mu)}.muted{font-size:14px}
 .stage{aspect-ratio:16/9;container-type:inline-size;display:flex;align-items:center;justify-content:center;border-radius:10px;overflow:hidden;text-align:center;padding:4%;box-sizing:border-box}
 .tx{font-weight:700;line-height:1.35;white-space:pre-wrap}
@@ -39,42 +39,41 @@ small,.muted{color:var(--mu)}.muted{font-size:14px}
 @keyframes slide{from{opacity:0;transform:translateX(-80px)}}
 @keyframes flip{from{opacity:0;transform:rotateX(90deg)}}
 .ctl{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:12px;flex-wrap:wrap}
-#wl{max-height:260px;overflow:auto;margin-top:12px;border-top:1px solid var(--bd)}
-#wl button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--bd);border-radius:0;background:none;padding:6px 8px}
-#wl button.cur{background:var(--ac);color:#fff}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.thumb{position:relative;aspect-ratio:16/9;container-type:inline-size;border:2px solid var(--bd);border-radius:8px;overflow:hidden;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:5%;box-sizing:border-box;transition:transform .15s,border-color .15s}
+.thumb:hover{transform:translateY(-2px);border-color:var(--ac)}
+.thumb.cur{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}
+.thumb.blank{background:#000}
+.thumb .tx{font-size:9cqw}
+.thumb-n{position:absolute;bottom:4px;right:6px;background:#0007;color:#fff;border-radius:5px;padding:1px 5px;font-size:11px;line-height:1.4}
 #out{display:none;position:fixed;inset:0;background:#000;z-index:99}
 #out .stage{position:absolute;inset:0;aspect-ratio:auto;border-radius:0;cursor:none}
 .om header,.om main,.om footer{display:none}.om #out{display:block}
 footer{text-align:center;padding:20px;color:var(--mu);font-size:14px;border-top:1px solid var(--bd);margin-top:10px}
 </style></head>
 <body>
-<header><h1>ගීතිකා ඩෑෂ්බෝඩ්</h1><span id="sync" class="muted"></span><button id="ab">Sign in / ලියාපදිංචිය</button><button id="lo" style="display:none">Sign out</button><nav id="nav"></nav></header>
-<main><section id="left"></section>
-<section class="card"><b>ප්‍රිවිව්</b><div id="stage" class="stage" style="margin-top:10px;background:#1b2a41"></div>
-<div class="ctl"><button id="pv">◀ ඉස්සරහට</button><span id="cnt" class="muted">0 / 0</span><button id="nx">පස්සට ▶</button></div>
-<div class="ctl"><button class="pri" id="proj">🖥 Output Window විවෘත කරන්න</button><button id="blk">⬛ Output ඉවත් කරන්න</button></div>
-<p class="muted" style="text-align:center;margin:8px 0 0">පද පේලියක් එබුවාම ස්ලයිඩ් එක පෙනේ · ← → යතුරු භාවිතා කළ හැක</p>
-<div id="wl"></div></section></main>
+<header><h1>Lyrics Dashboard</h1><span id="sync" class="muted"></span><button id="ab">Sign in</button><button id="lo" style="display:none">Sign out</button><nav id="nav"></nav></header>
+<main><section id="left"></section></main>
 <div id="out"><div id="os" class="stage"></div></div>
-<div id="am" style="display:none;position:fixed;inset:0;background:#0009;z-index:100;align-items:center;justify-content:center"><div class="card" style="width:min(360px,90vw)"><b>Sign in / ලියාපදිංචි වන්න</b>
+<div id="am" style="display:none;position:fixed;inset:0;background:#0009;z-index:100;align-items:center;justify-content:center"><div class="card" style="width:min(360px,90vw)"><b>Sign in / Register</b>
 <label>Email</label><input type="text" id="ae" autocomplete="email">
-<label>Password (අකුරු 6ක් හෝ වැඩි)</label><input type="password" id="ap" autocomplete="current-password">
-<div class="ctl"><button class="pri" id="si">Sign in</button><button id="su">අලුත් ගිණුමක් හදන්න</button><button id="ax">✕</button></div>
+<label>Password (6+ characters)</label><input type="password" id="ap" autocomplete="current-password">
+<div class="ctl"><button class="pri" id="si">Sign in</button><button id="su">Create account</button><button id="ax">✕</button></div>
 <p id="amsg" class="muted"></p></div></div>
 <footer>Development By Minada Santhuja</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.9"></script>
 <script>
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const AN={fade:'ෆේඩ්',rise:'උඩට ඇදීම',zoom:'විශාල වීම',slide:'පැත්තෙන් ඇදීම',flip:'හැරීම'};
-let S={h:[],c:[],tab:'add',eid:null,sel:[],q:'',pre:[],pi:0,form:{},blank:false},W=null,ch=null;
+const AN={fade:'Fade',rise:'Rise Up',zoom:'Zoom In',slide:'Slide In',flip:'Flip'};
+let S={h:[],c:[],tab:'add',eid:null,sel:[],q:'',cq:'',colq:'',ceid:null,cform:{},pre:[],pi:0,preTitle:'Preview',form:{},blank:false},W=null,ch=null;
 try{S.h=JSON.parse(localStorage.getItem('hy_h')||'[]');S.c=JSON.parse(localStorage.getItem('hy_c')||'[]')}catch(e){}
 try{ch=new BroadcastChannel('hy_live')}catch(e){}
 const save=()=>{try{localStorage.setItem('hy_h',JSON.stringify(S.h));localStorage.setItem('hy_c',JSON.stringify(S.c))}catch(e){}};
 const SUPA_URL='https://mbhitqrplphgagdwyyol.supabase.co',SUPA_KEY='sb_publishable_EwlcblV_60adCC_Tw3jTkA_EKZILycf';
 let SB=null,UID=null;
 const lg=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
-const setSync=(m,d)=>{const e=$('#sync');if(e)e.textContent=({ok:'\u2601 Supabase sync සක්‍රියයි',load:'\u2601 සම්බන්ධ වෙමින්...',off:'\u2601 Sign in වී නැත · මෙම browser එකේ පමණක් සුරැකේ',cfg:'\u2601 Supabase URL සහ KEY ෆයිල් එකේ දාන්න',err:'\u2601 Sync දෝෂයක්'}[m]||'')+(d?' — '+d:'')};
+const setSync=(m,d)=>{const e=$('#sync');if(e)e.textContent=({ok:'\u2601 Synced with Supabase',load:'\u2601 Connecting...',off:'\u2601 Not signed in \u00b7 saved to this browser only',cfg:'\u2601 Add Supabase URL & KEY in the file',err:'\u2601 Sync error'}[m]||'')+(d?' \u2014 '+d:'')};
 const authUI=()=>{[['#ab',!UID],['#lo',!!UID]].forEach(([q,v])=>{const e=$(q);if(e)e.style.display=v?'':'none'})};
 const cset=(k,o)=>{if(SB&&UID)SB.from('items').upsert({user_id:UID,kind:k,id:o.id,data:o}).then(r=>{if(r.error)setSync('err',r.error.message)})};
 const cdel=(k,id)=>{if(SB&&UID)SB.from('items').delete().match({user_id:UID,kind:k,id}).then(r=>{if(r.error)setSync('err',r.error.message)})};
@@ -93,14 +92,13 @@ function handle(se){const id=se&&se.user?se.user.id:null;if(id===UID)return;cons
 async function initCloud(){authUI();
  if(!window.supabase||SUPA_URL.startsWith('YOUR')){setSync('cfg');return}
  try{SB=window.supabase.createClient(SUPA_URL,SUPA_KEY)}catch(e){setSync('err',e.message);return}
- const back=location.origin+location.pathname;
  const am=$('#am'),msg=t=>{$('#amsg').textContent=t},cred=()=>({email:$('#ae').value.trim(),password:$('#ap').value});
  $('#ab').onclick=()=>{msg('');am.style.display='flex'};
  $('#ax').onclick=()=>{am.style.display='none'};
  $('#ap').onkeydown=e=>{if(e.key==='Enter')$('#si').click()};
  $('#si').onclick=async()=>{msg('...');const r=await SB.auth.signInWithPassword(cred());if(r.error)msg(r.error.message);else am.style.display='none'};
  $('#su').onclick=async()=>{msg('...');const r=await SB.auth.signUp(cred());if(r.error){msg(r.error.message);return}
-  if(r.data.session)am.style.display='none';else msg('Email එකට ආපු link එකෙන් තහවුරු කරන්න (නැතහොත් Supabase හි Confirm email අක්‍රිය කරන්න).')};
+  if(r.data.session)am.style.display='none';else msg('Confirm via the link sent to your email (or disable "Confirm email" in Supabase).')};
  $('#lo').onclick=()=>SB.auth.signOut();
  setSync('load');
  const g=await SB.auth.getSession();handle(g.data.session);
@@ -114,59 +112,99 @@ function draw(el,s){if(!s){el.style.background='#000';el.innerHTML='';return}
  el.innerHTML='<div class="tx a-'+s.an+'" style="font-size:'+s.sz+'cqw'+sd+'">'+esc(s.t)+(s.e?'<div class="en">'+esc(s.e)+'</div>':'')+'</div>'}
 function push(s){const m=JSON.stringify({s,n:Date.now()});try{localStorage.setItem('hy_live',m)}catch(e){}try{ch&&ch.postMessage(m)}catch(e){}}
 function recv(m){try{draw($('#os'),JSON.parse(m).s)}catch(e){}}
-function show(){const s=S.pre[S.pi];draw($('#stage'),s);
- $('#cnt').textContent=S.pre.length?(S.pi+1)+' / '+S.pre.length:'0 / 0';
- $('#wl').innerHTML=S.pre.map((x,i)=>'<button data-w="'+i+'" class="'+(i===S.pi?'cur':'')+'">'+(i+1)+'. '+esc(x.t)+'</button>').join('');
- const c=$('#wl .cur');if(c)c.scrollIntoView({block:'nearest'});
+function gridHTML(){
+ if(!S.pre.length)return '<p class="muted">No slides to preview yet.</p>';
+ return S.pre.map((s,i)=>{
+  if(!s)return '<div class="thumb blank'+(i===S.pi?' cur':'')+'" data-g="'+i+'"><span class="muted" style="font-size:12px">Blank</span><small class="thumb-n">'+(i+1)+'</small></div>';
+  const b=s.sh*.3,sd=s.sh?';text-shadow:0 0 '+b+'cqw '+s.shc+',0 .3cqw '+b+'cqw '+s.shc:'';
+  return '<div class="thumb'+(i===S.pi?' cur':'')+'" data-g="'+i+'" style="background:'+s.bg+'">'
+   +'<div class="tx a-'+s.an+'" style="color:'+s.fg+sd+'">'+esc(s.t)+(s.e?'<div class="en">'+esc(s.e)+'</div>':'')+'</div>'
+   +'<small class="thumb-n">'+(i+1)+'</small></div>';
+ }).join('');
+}
+function show(){const s=S.pre[S.pi];
+ const stageEl=$('#stage');if(stageEl)draw(stageEl,s);
+ const cntEl=$('#cnt');if(cntEl)cntEl.textContent=S.pre.length?(S.pi+1)+' / '+S.pre.length:'0 / 0';
+ const gridEl=$('#grid');if(gridEl){gridEl.innerHTML=gridHTML();const c=gridEl.querySelector('.cur');if(c)c.scrollIntoView({block:'nearest',inline:'center'})}
  push(S.blank?null:s)}
 function go(d){if(!S.pre.length)return;S.blank=false;S.pi=Math.min(S.pre.length-1,Math.max(0,S.pi+d));show()}
-function preview(sl){S.pre=sl;S.pi=0;S.blank=false;show()}
+function preview(sl,title){S.pre=sl;S.pi=0;S.blank=false;S.preTitle=title||'Preview';S.tab='preview';render()}
+function openOutput(){W=window.open(location.href.split('#')[0]+'#output','hyOut','width=960,height=540');
+ if(!W){alert("Couldn't open the output window. Please allow pop-ups.");return}
+ setTimeout(show,700)}
 function readForm(){const g=i=>$(i)?$(i).value:'';return{title:g('#ti').trim(),slides:lines(g('#ly')),en:lines(g('#en')),bg:g('#bg'),fg:g('#fg'),an:g('#an'),sz:+g('#sz')||6,sh:+g('#sh')||0,shc:g('#shc')}}
 function render(){
- $('#nav').innerHTML=[['add',S.eid?'සංස්කරණය':'ගීතිකා එකතු කරන්න'],['lib','ගීතිකා ලයිබ්‍රරිය'],['col','කලෙක්ෂන්']].map(([k,v])=>'<button data-t="'+k+'" class="'+(S.tab===k?'on':'')+'">'+v+'</button>').join('');
+ $('#nav').innerHTML=[['add',S.eid?'Edit Song':'Add Song'],['lib','Song Library'],['col','Collections'],['preview','Preview']].map(([k,v])=>'<button data-t="'+k+'" class="'+(S.tab===k?'on':'')+'">'+v+'</button>').join('');
  const L=$('#left');
  if(S.tab==='add'){const f=S.form;
-  L.innerHTML='<div class="card"><label>ගීතිකාවේ නම</label><input type="text" id="ti" value="'+esc(f.title||'')+'">'
-  +'<label>සිංහල පද පේලි (එක පේලියකට එක ස්ලයිඩ් එකක්)</label><textarea id="ly" placeholder="සම්පූර්ණ ගීතිකාව මෙතැනට දමන්න...">'+esc((f.slides||[]).join('\n'))+'</textarea>'
-  +'<label>English පද පේලි (අවශ්‍ය නම් පමණක් · සිංහල පේලියට අදාළ පේලිය යටින් පෙන්වයි)</label><textarea id="en" style="min-height:120px">'+esc((f.en||[]).join('\n'))+'</textarea>'
-  +'<div class="row"><div><label>පසුබිම් වර්ණය</label><input type="color" id="bg" value="'+(f.bg||'#1b2a41')+'"></div>'
-  +'<div><label>අකුරු වර්ණය</label><input type="color" id="fg" value="'+(f.fg||'#ffffff')+'"></div>'
-  +'<div><label>අකුරු ප්‍රමාණය</label><select id="sz">'+[3,4,5,6,7,8,9].map(n=>'<option '+((f.sz||6)==n?'selected':'')+'>'+n+'</option>').join('')+'</select></div>'
-  +'<div><label>ඇනිමේෂන්</label><select id="an">'+Object.entries(AN).map(([k,v])=>'<option value="'+k+'" '+((f.an||'fade')===k?'selected':'')+'>'+v+'</option>').join('')+'</select></div></div>'
-  +'<div class="row"><div style="flex:2"><label>අකුරු ඡායාව (Shadow): 0 = නැත</label><input type="range" id="sh" min="0" max="10" value="'+(f.sh||0)+'"></div>'
-  +'<div><label>ඡායා වර්ණය</label><input type="color" id="shc" value="'+(f.shc||'#000000')+'"></div></div>'
-  +'<div class="ctl" style="justify-content:flex-start;margin-top:16px"><button class="pri" data-a="save">සුරකින්න</button><button data-a="pvf">ප්‍රිවිව්</button>'+(S.eid?'<button data-a="cancel">අවලංගු</button>':'')+'</div></div>';
-  $('#sh').oninput=()=>{S.form=readForm();preview(mk(S.form))};
+  L.innerHTML='<div class="card"><label>Song title</label><input type="text" id="ti" value="'+esc(f.title||'')+'">'
+  +'<label>Lyrics lines (one slide per line)</label><textarea id="ly" placeholder="Paste the full lyrics here...">'+esc((f.slides||[]).join('\n'))+'</textarea>'
+  +'<label>English translation lines (optional \u00b7 shown under the matching line)</label><textarea id="en" style="min-height:120px">'+esc((f.en||[]).join('\n'))+'</textarea>'
+  +'<div class="row"><div><label>Background color</label><input type="color" id="bg" value="'+(f.bg||'#1b2a41')+'"></div>'
+  +'<div><label>Text color</label><input type="color" id="fg" value="'+(f.fg||'#ffffff')+'"></div>'
+  +'<div><label>Font size</label><select id="sz">'+[3,4,5,6,7,8,9].map(n=>'<option '+((f.sz||6)==n?'selected':'')+'>'+n+'</option>').join('')+'</select></div>'
+  +'<div><label>Animation</label><select id="an">'+Object.entries(AN).map(([k,v])=>'<option value="'+k+'" '+((f.an||'fade')===k?'selected':'')+'>'+v+'</option>').join('')+'</select></div></div>'
+  +'<div class="row"><div style="flex:2"><label>Text shadow (0 = none)</label><input type="range" id="sh" min="0" max="10" value="'+(f.sh||0)+'"></div>'
+  +'<div><label>Shadow color</label><input type="color" id="shc" value="'+(f.shc||'#000000')+'"></div></div>'
+  +'<div class="ctl" style="justify-content:flex-start;margin-top:16px"><button class="pri" data-a="save">Save</button><button data-a="pvf">Preview</button>'+(S.eid?'<button data-a="cancel">Cancel</button>':'')+'</div></div>';
  }else if(S.tab==='lib'){
   const r=S.h.filter(h=>h.title.toLowerCase().includes(S.q.toLowerCase()));
-  L.innerHTML='<div class="card"><input type="text" id="q" placeholder="ගීතිකාවේ නමින් සොයන්න" value="'+esc(S.q)+'">'
-  +(r.length?r.map(h=>'<div class="item"><b>'+esc(h.title)+' <small>('+h.slides.length+' ස්ලයිඩ්)</small></b><button data-a="pv" data-i="'+h.id+'">බලන්න</button><button data-a="ed" data-i="'+h.id+'">සංස්කරණය</button><button class="dg" data-a="del" data-i="'+h.id+'">මකන්න</button></div>').join(''):'<p class="muted">ගීතිකා නැත.</p>')+'</div>';
+  L.innerHTML='<div class="card"><input type="text" id="q" placeholder="Search by song title" value="'+esc(S.q)+'">'
+  +(r.length?r.map(h=>'<div class="item"><b>'+esc(h.title)+' <small>('+h.slides.length+' slides)</small></b><button data-a="pv" data-i="'+h.id+'">Preview</button><button data-a="ed" data-i="'+h.id+'">Edit</button><button class="dg" data-a="del" data-i="'+h.id+'">Delete</button></div>').join(''):'<p class="muted">No songs yet.</p>')+'</div>';
   const q=$('#q');q.oninput=()=>{S.q=q.value;const p=q.selectionStart;render();$('#q').focus();$('#q').setSelectionRange(p,p)};
- }else{
-  L.innerHTML='<div class="card"><b>නව කලෙක්ෂන් එකක්</b><label>කලෙක්ෂන් නම</label><input type="text" id="cn">'
-  +'<label>ගීතිකා තෝරන්න</label>'+(S.h.length?S.h.map(h=>'<label style="display:flex;gap:8px;color:var(--tx);margin:4px 0"><input type="checkbox" data-s="'+h.id+'" '+(S.sel.includes(h.id)?'checked':'')+'>'+esc(h.title)+'</label>').join(''):'<p class="muted">මුලින් ගීතිකා එකතු කරන්න.</p>')
-  +'<div class="ctl" style="justify-content:flex-start"><button class="pri" data-a="mkc">කලෙක්ෂන් එක සාදන්න</button></div></div>'
-  +'<div class="card" style="margin-top:16px"><b>සුරකින ලද කලෙක්ෂන්</b>'+(S.c.length?S.c.map(c=>'<div class="item"><b>'+esc(c.name)+' <small>('+c.ids.length+' ගීතිකා)</small></b><button data-a="pc" data-i="'+c.id+'">බලන්න</button><button class="dg" data-a="dc" data-i="'+c.id+'">මකන්න</button></div>').join(''):'<p class="muted">කලෙක්ෂන් නැත.</p>')+'</div>';
+ }else if(S.tab==='col'){
+  const filteredSongs=S.h.filter(h=>h.title.toLowerCase().includes((S.cq||'').toLowerCase()));
+  const selList=S.sel.map(id=>S.h.find(h=>h.id===id)).filter(Boolean);
+  L.innerHTML='<div class="card"><b>'+(S.ceid?'Edit Collection':'New Collection')+'</b>'
+  +'<label>Collection name</label><input type="text" id="cn" value="'+esc((S.cform&&S.cform.name)||'')+'">'
+  +'<label>Search songs to add</label><input type="text" id="cq" placeholder="Search by song title" value="'+esc(S.cq||'')+'">'
+  +'<div style="max-height:220px;overflow:auto;margin-top:6px">'+(filteredSongs.length?filteredSongs.map(h=>'<label style="display:flex;gap:8px;color:var(--tx);margin:4px 0"><input type="checkbox" data-s="'+h.id+'" '+(S.sel.includes(h.id)?'checked':'')+'>'+esc(h.title)+'</label>').join(''):'<p class="muted">'+(S.h.length?'No matches.':'Add some songs first.')+'</p>')+'</div>'
+  +(selList.length?'<label style="margin-top:14px">Order ('+selList.length+' selected)</label><div>'+selList.map((h,i)=>'<div class="item" style="padding:6px 0"><b>'+(i+1)+'. '+esc(h.title)+'</b><button data-a="up" data-i="'+h.id+'" '+(i===0?'disabled':'')+'>\u25b2</button><button data-a="dn" data-i="'+h.id+'" '+(i===selList.length-1?'disabled':'')+'>\u25bc</button><button class="dg" data-a="rm" data-i="'+h.id+'">\u2715</button></div>').join('')+'</div>':'')
+  +'<div class="ctl" style="justify-content:flex-start;margin-top:16px"><button class="pri" data-a="mkc">'+(S.ceid?'Save Changes':'Create Collection')+'</button>'+(S.ceid?'<button data-a="ccancel">Cancel</button>':'')+'</div></div>'
+  +'<div class="card" style="margin-top:16px"><b>Saved Collections</b><label>Search collections</label><input type="text" id="colq" placeholder="Search by name" value="'+esc(S.colq||'')+'">'
+  +(S.c.length?S.c.filter(c=>c.name.toLowerCase().includes((S.colq||'').toLowerCase())).map(c=>'<div class="item"><b>'+esc(c.name)+' <small>('+c.ids.length+' songs)</small></b><button data-a="pc" data-i="'+c.id+'">Preview</button><button data-a="edc" data-i="'+c.id+'">Edit</button><button class="dg" data-a="dc" data-i="'+c.id+'">Delete</button></div>').join(''):'<p class="muted">No collections yet.</p>')+'</div>';
+  const cqEl=$('#cq');cqEl.oninput=()=>{S.cq=cqEl.value;const p=cqEl.selectionStart;render();$('#cq').focus();$('#cq').setSelectionRange(p,p)};
+  const cnEl=$('#cn');cnEl.oninput=()=>{S.cform=S.cform||{};S.cform.name=cnEl.value};
+  const colqEl=$('#colq');colqEl.oninput=()=>{S.colq=colqEl.value;const p=colqEl.selectionStart;render();$('#colq').focus();$('#colq').setSelectionRange(p,p)};
+ }else{ // preview tab
+  L.innerHTML='<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><b>'+esc(S.preTitle)+'</b><span id="cnt" class="muted">0 / 0</span></div>'
+  +'<div id="stage" class="stage" style="margin-top:10px;background:#1b2a41"></div>'
+  +'<div class="ctl"><button id="pvb">\u25c0 Prev</button><button id="nxb">Next \u25b6</button></div>'
+  +'<div class="ctl"><button class="pri" id="proj">\ud83d\udda5 Open Output Window</button><button id="blk">\u2b1b Blank Output</button></div>'
+  +'<p class="muted" style="text-align:center;margin:10px 0 0">Click a slide below to jump to it \u00b7 Use \u2190 \u2192 keys to navigate</p>'
+  +'<div id="grid"></div></div>';
+  $('#pvb').onclick=()=>go(-1);$('#nxb').onclick=()=>go(1);
+  $('#proj').onclick=openOutput;
+  $('#blk').onclick=()=>{S.blank=true;show()};
+  show();
  }}
 document.addEventListener('click',e=>{
- const w=e.target.closest('[data-w]');if(w){S.pi=+w.dataset.w;S.blank=false;show();return}
+ const g=e.target.closest('[data-g]');if(g){S.pi=+g.dataset.g;S.blank=false;show();return}
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.t){if(S.tab==='add'&&$('#ti'))S.form=readForm();S.tab=b.dataset.t;render();return}
  const a=b.dataset.a,i=b.dataset.i,h=S.h.find(x=>x.id===i);
- if(a==='save'){const f=readForm();if(!f.title||!f.slides.length){alert('නම සහ පද පේලි ඇතුළත් කරන්න');return}
+ if(a==='save'){const f=readForm();if(!f.title||!f.slides.length){alert('Please enter a title and lyrics');return}
   let hh;if(S.eid){hh=S.h.find(x=>x.id===S.eid);Object.assign(hh,f)}else{hh={id:uid(),ts:Date.now(),...f};S.h.push(hh)}upH(hh);
-  save();preview(mk(f));S.eid=null;S.form={};S.tab='lib';render()}
- else if(a==='pvf'){S.form=readForm();preview(mk(S.form))}
+  save();S.eid=null;S.form={};S.tab='lib';render()}
+ else if(a==='pvf'){const f=readForm();preview(mk(f),f.title||'Preview')}
  else if(a==='cancel'){S.eid=null;S.form={};render()}
- else if(a==='pv')preview(mk(h));
- else if(a==='ed'){S.eid=i;S.form={...h};S.tab='add';render();preview(mk(h))}
- else if(a==='del'){if(confirm('මෙම ගීතිකාව මකන්නද?')){const aff=S.c.filter(c=>c.ids.includes(i));S.h=S.h.filter(x=>x.id!==i);S.c.forEach(c=>c.ids=c.ids.filter(x=>x!==i));save();delH(i);aff.forEach(upC);render()}}
- else if(a==='mkc'){const n=$('#cn').value.trim();if(!n||!S.sel.length){alert('නමක් සහ ගීතිකා තෝරන්න');return}
-  const nc={id:uid(),ts:Date.now(),name:n,ids:[...S.sel]};S.c.push(nc);S.sel=[];save();upC(nc);render()}
- else if(a==='pc'){const c=S.c.find(x=>x.id===i);preview(c.ids.flatMap(id=>{const g=S.h.find(x=>x.id===id);return g?mk(g):[]}))}
- else if(a==='dc'){if(confirm('මෙම කලෙක්ෂන් එක මකන්නද?')){S.c=S.c.filter(x=>x.id!==i);save();delC(i);render()}}
+ else if(a==='pv')preview(mk(h),h.title);
+ else if(a==='ed'){S.eid=i;S.form={...h};S.tab='add';render()}
+ else if(a==='del'){if(confirm('Delete this song?')){const aff=S.c.filter(c=>c.ids.includes(i));S.h=S.h.filter(x=>x.id!==i);S.c.forEach(c=>c.ids=c.ids.filter(x=>x!==i));save();delH(i);aff.forEach(upC);render()}}
+ else if(a==='up'){const idx=S.sel.indexOf(i);if(idx>0){[S.sel[idx-1],S.sel[idx]]=[S.sel[idx],S.sel[idx-1]];render()}}
+ else if(a==='dn'){const idx=S.sel.indexOf(i);if(idx<S.sel.length-1){[S.sel[idx+1],S.sel[idx]]=[S.sel[idx],S.sel[idx+1]];render()}}
+ else if(a==='rm'){S.sel=S.sel.filter(x=>x!==i);render()}
+ else if(a==='mkc'){const nEl=$('#cn'),n=(nEl?nEl.value:(S.cform&&S.cform.name)||'').trim();if(!n||!S.sel.length){alert('Please enter a name and select songs');return}
+  if(S.ceid){const cc=S.c.find(x=>x.id===S.ceid);cc.name=n;cc.ids=[...S.sel];upC(cc)}else{const nc={id:uid(),ts:Date.now(),name:n,ids:[...S.sel]};S.c.push(nc);upC(nc)}
+  S.sel=[];S.ceid=null;S.cform={};S.cq='';save();render()}
+ else if(a==='edc'){const c=S.c.find(x=>x.id===i);S.ceid=i;S.cform={name:c.name};S.sel=[...c.ids];render()}
+ else if(a==='ccancel'){S.ceid=null;S.cform={};S.sel=[];render()}
+ else if(a==='pc'){const c=S.c.find(x=>x.id===i);
+  const slides=c.ids.flatMap((id,idx,arr)=>{const g=S.h.find(x=>x.id===id);const sl=g?mk(g):[];return idx<arr.length-1?[...sl,null]:sl});
+  preview(slides,c.name)}
+ else if(a==='dc'){if(confirm('Delete this collection?')){S.c=S.c.filter(x=>x.id!==i);save();delC(i);render()}}
 });
-document.addEventListener('change',e=>{const s=e.target.dataset.s;if(s){S.sel=e.target.checked?[...S.sel,s]:S.sel.filter(x=>x!==s)}});
+document.addEventListener('change',e=>{const s=e.target.dataset.s;if(s){S.sel=e.target.checked?[...S.sel,s]:S.sel.filter(x=>x!==s);if(S.tab==='col')render()}});
 if(location.hash==='#output'){
  document.body.classList.add('om');document.title='Output';
  addEventListener('storage',e=>{if(e.key==='hy_live')recv(e.newValue)});
@@ -174,10 +212,6 @@ if(location.hash==='#output'){
  try{recv(localStorage.getItem('hy_live'))}catch(e){}
  document.body.ondblclick=()=>{try{document.documentElement.requestFullscreen()}catch(e){}};
 }else{
- $('#pv').onclick=()=>go(-1);$('#nx').onclick=()=>go(1);
- $('#proj').onclick=()=>{W=window.open(location.href.split('#')[0]+'#output','hyOut','width=960,height=540');
-  if(!W){alert('Output window එක විවෘත කළ නොහැක. Pop-up ඉඩ දෙන්න.');return}setTimeout(show,700)};
- $('#blk').onclick=()=>{S.blank=true;show()};
  document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
   if(e.key==='ArrowRight'||e.key===' ')go(1);else if(e.key==='ArrowLeft')go(-1)});
  render();show();initCloud();
